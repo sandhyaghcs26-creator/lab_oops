@@ -1,0 +1,45 @@
+class BusReservationUnsafe {
+    private boolean isSeatBooked = false;
+    private String seatNumber = "A1";
+    public void bookSeat(String customerName) {
+        System.out.println(customerName + " is checking availability for seat " + seatNumber + "...");
+
+        if (!isSeatBooked) {
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+
+            isSeatBooked = true;
+            System.out.println("SUCCESS: Seat " + seatNumber + " booked for " + customerName + ".");
+        } else {
+            System.out.println("FAILED: Sorry " + customerName + ", seat " + seatNumber + " is already booked.");
+        }
+    }
+}
+
+class CustomerUnsafe extends Thread {
+    private BusReservationUnsafe reservationSystem;
+    private String customerName;
+
+    public CustomerUnsafe(BusReservationUnsafe reservationSystem, String customerName) {
+        this.reservationSystem = reservationSystem;
+        this.customerName = customerName;
+    }
+
+    @Override
+    public void run() {
+        reservationSystem.bookSeat(customerName);
+    }
+}
+
+public class RaceConditionDemo {
+    public static void main(String[] args) {
+        CustomerUnsafe c1 = new CustomerUnsafe(sharedBus, "Alice");
+        CustomerUnsafe c2 = new CustomerUnsafe(sharedBus, "Bob");
+        CustomerUnsafe c3 = new CustomerUnsafe(sharedBus, "Charlie");
+
+        c1.start();
+        c2.start();
+        c3.start();
