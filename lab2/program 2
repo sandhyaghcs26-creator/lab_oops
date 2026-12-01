@@ -1,0 +1,83 @@
+class Book {
+    private int bookId;
+    private String title;
+    private String author;
+    private double price;
+
+    private static int totalBooks = 0;
+    public Book(int bookId, String title, String author, double price) {
+        this.bookId = bookId;
+        this.title = title;
+        this.author = author;
+        this.price = price;
+        totalBooks++;
+    }
+
+    public void displayInfo() {
+        System.out.println("Book ID : " + bookId);
+        System.out.println("Title   : " + title);
+        System.out.println("Author  : " + author);
+        System.out.println("Price   : $" + String.format("%.2f", price));
+        System.out.println("-----------------------------------");
+    }
+    public static Book search(Book[] books, int searchId) {
+        for (Book b : books) {
+            if (b.bookId == searchId) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    public static Book search(Book[] books, String searchTitle) {
+        for (Book b : books) {
+            if (b.title.equalsIgnoreCase(searchTitle)) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    public Book getCostlierBook(Book otherBook) {
+        if (this.price >= otherBook.price) {
+            return this;
+        } else {
+            return otherBook;
+        }
+    }
+
+    public static int getTotalBooks() {
+        return totalBooks;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Book b1 = new Book(101, "Clean Code", "Robert C. Martin", 42.50);
+        Book b2 = new Book(102, "Effective Java", "Joshua Bloch", 48.00);
+        Book b3 = new Book(103, "Head First Design Patterns", "Eric Freeman", 39.99);
+        Book[] library = {b1, b2, b3};
+        System.out.println("=== ALL BOOKS IN LIBRARY ===");
+        for (Book b : library) {
+            b.displayInfo();
+        }
+        System.out.println("Total Books Created: " + Book.getTotalBooks());
+        System.out.println("===================================\n");
+        System.out.println("=== SEARCHING BY ID (102) ===");
+        Book foundById = Book.search(library, 102);
+        if (foundById != null) {
+            foundById.displayInfo();
+        } else {
+            System.out.println("Book with ID 102 not found.\n");
+        }
+        System.out.println("=== SEARCHING BY TITLE ('clean code') ===");
+        Book foundByTitle = Book.search(library, "clean code");
+        if (foundByTitle != null) {
+            foundByTitle.displayInfo();
+        } else {
+            System.out.println("Book with title 'clean code' not found.\n");
+        }
+        System.out.println("=== COMPARING COSTLIER BOOK (b1 vs b2) ===");
+        Book costlier = b1.getCostlierBook(b2);
+        System.out.println("The costlier book is:");
+        costlier.displayInfo();
