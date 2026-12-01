@@ -1,0 +1,55 @@
+import java.util.Scanner;
+public class StudentEmailProcessor {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter the student's email address: ");
+        String rawEmail = scanner.nextLine();
+        String trimmedEmail = rawEmail.trim();
+        System.out.println("\n9. Trimmed Email: '" + trimmedEmail + "'");
+        int atIndex = trimmedEmail.indexOf('@');
+        if (atIndex == -1 || atIndex == 0 || atIndex == trimmedEmail.length() - 1) {
+            System.out.println("Invalid email format. Please ensure it contains a valid '@' symbol.");
+            scanner.close();
+            return;
+        }
+        System.out.println("1. Length of Email: " + trimmedEmail.length());
+        String username = trimmedEmail.substring(0, atIndex);
+        System.out.println("2. Username: " + username);
+        String domain = trimmedEmail.substring(atIndex + 1);
+        System.out.println("3. Domain Name: " + domain);
+        if (domain.equalsIgnoreCase("bmsce.ac.in")) {
+            System.out.println("   Verification: Valid BMSCE institutional email.");
+        } else {
+            System.out.println("   Verification: Not a BMSCE institutional email.");
+        }
+
+        String lowerEmail = trimmedEmail.toLowerCase();
+        System.out.println("4. Lowercase Email: " + lowerEmail);
+
+     
+        System.out.print("\nEnter a prefix (e.g., registration number) to check: ");
+        String prefix = scanner.nextLine();
+        if (lowerEmail.startsWith(prefix.toLowerCase())) {
+            System.out.println("5. Prefix Check: The email starts with '" + prefix + "'.");
+        } else {
+            System.out.println("5. Prefix Check: The email does NOT start with '" + prefix + "'.");
+        }
+
+        boolean endsWithDomain = lowerEmail.endsWith("bmsce.ac.in");
+        System.out.println("6. Ends with 'bmsce.ac.in': " + endsWithDomain);
+
+        String updatedEmail = lowerEmail.replace("bmsce.ac.in", "cse.bmsce.ac.in");
+        System.out.println("7. Updated Department Email: " + updatedEmail);
+        System.out.print("\nEnter a character or sequence to search (e.g., 'cse' or '2025'): ");
+        String sequence = scanner.nextLine();
+        boolean containsSeq = lowerEmail.contains(sequence.toLowerCase());
+        System.out.println("8. Contains '" + sequence + "': " + containsSeq);
+        System.out.print("\nEnter a second email address to compare: ");
+        String secondEmail = scanner.nextLine().trim();
+        if (trimmedEmail.equalsIgnoreCase(secondEmail)) {
+            System.out.println("10. Comparison Result: Both email addresses are identical (ignoring case).");
+        } else {
+            System.out.println("10. Comparison Result: The email addresses are different.");
+        }
+
+        scanner.close();
