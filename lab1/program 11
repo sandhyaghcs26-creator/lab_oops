@@ -1,0 +1,77 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.LinkedHashMap;
+import java.util.Map;
+class PatientRecord<T1, T2> {
+    private Map<T1, T2> records;
+    public PatientRecord() {
+        records = new LinkedHashMap<>();
+    }
+    public void addRecord(T1 patientID, T2 doctorAssigned) {
+        records.put(patientID, doctorAssigned);
+    }
+    public void displayRecords() {
+        if (records.isEmpty()) {
+            System.out.println("No records available.");
+            return;
+        }
+        for (Map.Entry<T1, T2> entry : records.entrySet()) {
+            System.out.println("Patient ID: " + entry.getKey() + " | Doctor Assigned: " + entry.getValue());
+        }
+    }
+}
+
+public class HospitalPatientSystem {
+    public static void main(String[] args) {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+
+        try {
+            PatientRecord<String, String> alphanumericRecords = new PatientRecord<>();
+            System.out.println("=== Alphanumeric Patient ID Records ===");
+            System.out.print("Enter number of patients to add: ");
+            int alphaCount = Integer.parseInt(reader.readLine().trim());
+
+            for (int i = 1; i <= alphaCount; i++) {
+                System.out.print("Enter Alphanumeric Patient ID #" + i + " (e.g., P101A): ");
+                String patientID = reader.readLine().trim();
+
+                System.out.print("Enter Doctor Assigned #" + i + ": ");
+                String doctorName = reader.readLine().trim();
+
+                alphanumericRecords.addRecord(patientID, doctorName);
+            }
+            PatientRecord<String, String> numericRecords = new PatientRecord<>();
+            System.out.println("\n=== Numeric Patient ID Records (Stored as String) ===");
+            System.out.print("Enter number of patients to add: ");
+            int numCount = Integer.parseInt(reader.readLine().trim());
+
+            for (int i = 1; i <= numCount; i++) {
+                System.out.print("Enter Numeric Patient ID #" + i + " (e.g., 1001): ");
+                String patientID = reader.readLine().trim();
+                if (!patientID.matches("\\d+")) {
+                    System.out.println("Invalid input! Please enter digits only.");
+                    i--;
+                    continue;
+                }
+
+                System.out.print("Enter Doctor Assigned #" + i + ": ");
+                String doctorName = reader.readLine().trim();
+
+                numericRecords.addRecord(patientID, doctorName);
+            }
+            System.out.println("\n==========================================");
+            System.out.println("Stored Alphanumeric Patient Records:");
+            alphanumericRecords.displayRecords();
+
+            System.out.println("\nStored Numeric Patient Records:");
+            numericRecords.displayRecords();
+            System.out.println("==========================================");
+
+        } catch (IOException e) {
+            System.out.println("Error reading input: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number format entered. Please restart and enter valid integers for counts.");
+        }
+    }
+}
