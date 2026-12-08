@@ -1,0 +1,125 @@
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class BusRouteManagementSystem {
+    private LinkedList<String> route;
+
+    public BusRouteManagementSystem() {
+        route = new LinkedList<>();
+    }
+    public void addStopAtBeginning(String stop) {
+        route.addFirst(stop);
+        System.out.println("Success: '" + stop + "' added at the beginning of the route.");
+    }
+    public void addStopAtEnd(String stop) {
+        route.addLast(stop);
+        System.out.println("Success: '" + stop + "' added at the end of the route.");
+    }
+    public void addStopAtPosition(int position, String stop) {
+        if (position < 1 || position > route.size() + 1) {
+            System.out.println("Error: Invalid position. Valid range is 1 to " + (route.size() + 1) + ".");
+            return;
+        }
+        route.add(position - 1, stop);
+        System.out.println("Success: '" + stop + "' added at position " + position + ".");
+    }
+
+    public void removeStopByName(String stop) {
+        if (route.remove(stop)) {
+            System.out.println("Success: Bus stop '" + stop + "' removed from the route.");
+        } else {
+            System.out.println("Not Found: Bus stop '" + stop + "' does not exist in the route.");
+        }
+    }
+    public void removeStopByPosition(int position) {
+        if (position < 1 || position > route.size()) {
+            System.out.println("Not Found: Invalid position " + position + ".");
+            return;
+        }
+        String removedStop = route.remove(position - 1);
+        System.out.println("Success: Bus stop '" + removedStop + "' at position " + position + " removed.");
+    }
+    public void searchStop(String stop) {
+        int index = route.indexOf(stop);
+        if (index != -1) {
+            System.out.println("Found: '" + stop + "' is at stop number " + (index + 1) + ".");
+        } else {
+            System.out.println("Not Found: Bus stop '" + stop + "' is not on this route.");
+        }
+    }
+    public void displayRoute() {
+        if (route.isEmpty()) {
+            System.out.println("The bus route is currently empty.");
+            return;
+        }
+        System.out.println("\n--- Current Bus Route ---");
+        for (int i = 0; i < route.size(); i++) {
+            System.out.print((i + 1) + ". " + route.get(i));
+            if (i < route.size() - 1) {
+                System.out.print(" -> ");
+            }
+        }
+        System.out.println("\n-------------------------");
+    }
+
+    public static void main(String[] args) {
+        BusRouteManagementSystem system = new BusRouteManagementSystem();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n=== Bus Route Management Menu ===");
+            System.out.println("1. Add Stop at Beginning");
+            System.out.println("2. Add Stop at End");
+            System.out.println("3. Add Stop at Specific Position");
+            System.out.println("4. Remove Stop by Name");
+            System.out.println("5. Remove Stop by Position");
+            System.out.println("6. Search for a Bus Stop");
+            System.out.println("7. Display Complete Route");
+            System.out.println("8. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter bus stop name: ");
+                    system.addStopAtBeginning(scanner.nextLine());
+                    break;
+                case 2:
+                    System.out.print("Enter bus stop name: ");
+                    system.addStopAtEnd(scanner.nextLine());
+                    break;
+                case 3:
+                    System.out.print("Enter position (1-based): ");
+                    int pos = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.print("Enter bus stop name: ");
+                    system.addStopAtPosition(pos, scanner.nextLine());
+                    break;
+                case 4:
+                    System.out.print("Enter bus stop name to remove: ");
+                    system.removeStopByName(scanner.nextLine());
+                    break;
+                case 5:
+                    System.out.print("Enter position to remove: ");
+                    system.removeStopByPosition(scanner.nextInt());
+                    break;
+                case 6:
+                    System.out.print("Enter bus stop name to search: ");
+                    system.searchStop(scanner.nextLine());
+                    break;
+                case 7:
+                    system.displayRoute();
+                    break;
+                case 8:
+                    System.out.println("Exiting Bus Route Management System.");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        } while (choice != 8);
+
+        scanner.close();
+    }
+}
